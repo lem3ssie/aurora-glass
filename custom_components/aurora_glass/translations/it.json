@@ -217,6 +217,7 @@
         "auto": "Automatica (lingua di Home Assistant)",
         "it": "Italiano",
         "en": "English"
+        "fr": "Français"
       }
     },
     "image": {
