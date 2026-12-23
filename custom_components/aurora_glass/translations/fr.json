@@ -1,0 +1,239 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "welcome": {
+        "title": "Aurora Glass est installé",
+        "description": "Créons votre tableau de bord animé. En quelques étapes, vous choisissez son nom, sa langue, vos pièces et les appareils à afficher. Les pièces, lumières et capteurs sont détectés automatiquement depuis vos pièces Home Assistant : il vous suffit de vérifier et renommer. Vous pourrez tout modifier plus tard dans Paramètres → Appareils et services → Aurora Glass → Configurer."
+      },
+      "user": {
+        "title": "Votre tableau de bord",
+        "description": "Ce nom apparaît dans la barre latérale à gauche.",
+        "data": {
+          "name": "Nom du tableau de bord",
+          "icon": "Icône de la barre latérale",
+          "language": "Langue du tableau de bord"
+        },
+        "data_description": {
+          "language": "Automatique suit la langue de chaque utilisateur Home Assistant."
+        }
+      },
+      "areas": {
+        "title": "Pièces",
+        "description": "Choisissez les pièces Home Assistant à afficher ({found} sont suggérées : elles contiennent des lumières ou capteurs, ou le nom d'une lumière y correspond). Sur les écrans suivants, vous pourrez renommer chaque pièce et vérifier ses lumières et capteurs. Besoin d'une pièce sans zone associée ? Ajoutez-la ci-dessous.",
+        "data": {
+          "areas": "Pièces (Zones)",
+          "extra_rooms": "Pièces sans zone associée"
+        },
+        "data_description": {
+          "extra_rooms": "Nombre de pièces à ajouter manuellement en choisissant vous-même les lumières et capteurs."
+        }
+      },
+      "room": {
+        "title": "Pièce {current} sur {total}",
+        "description": "Zone : {area}. Donnez à la pièce le nom que vous souhaitez voir sur le tableau de bord et vérifiez ce qui a été détecté.",
+        "data": {
+          "name": "Nom de la pièce",
+          "lights": "Lumières",
+          "motion": "Capteurs de mouvement",
+          "openings": "Portes, fenêtres et serrures",
+          "temperature": "Capteur de température",
+          "covers": "Ouvrants : volets, stores, rideaux",
+          "image": "Image du bouton"
+        },
+        "data_description": {
+          "lights": "Chaque lumière devient un bouton avec une image animée. Les interrupteurs fonctionnent aussi.",
+          "image": "L'illustration utilisée pour les boutons de lumière de cette pièce.",
+          "covers": "Ouvrez, arrêtez et fermez-les depuis la pièce ; touchez le nom pour régler la position. Les groupes de volets fonctionnent aussi."
+        }
+      },
+      "lights": {
+        "title": "Lumières sans pièce",
+        "description": "{count} lumières et relais ne sont dans aucune pièce Home Assistant. Assignez chacun à sa pièce ci-dessous : {guessed} sont déjà suggérés d'après leur nom. Ce que vous laissez vide n'apparaîtra pas sur le tableau de bord (vous pourrez l'ajouter plus tard dans Configurer).",
+        "data": {
+          "assign_areas": "Les placer aussi dans ces pièces dans Home Assistant"
+        },
+        "data_description": {
+          "assign_areas": "Pratique pour le reste de Home Assistant également. Uniquement pour les pièces issues d'une zone."
+        }
+      },
+      "devices": {
+        "title": "Votre maison",
+        "description": "Tout est facultatif : laissez un champ vide pour masquer cette partie du tableau de bord.",
+        "data": {
+          "alarm": "Centrale d'alarme",
+          "weather": "Météo",
+          "climate": "Climatiseurs ou thermostats",
+          "power": "Capteur de puissance globale (W)",
+          "energy": "Compteur d'énergie global (kWh)",
+          "appliances": "Appareils électroménagers (capteurs de puissance, W)",
+          "cameras": "Caméras",
+          "currency": "Symbole monétaire"
+        },
+        "data_description": {
+          "climate": "Vous pouvez en choisir plusieurs : le tableau de bord affiche une barre pour basculer de l'un à l'autre. Les appareils infrarouges (SwitchBot, Broadlink…) n'affichent que la dernière commande envoyée.",
+          "weather": "Affiche la température extérieure sur l'écran d'accueil.",
+          "power": "Active la vue Énergie avec la puissance en direct et les coûts.",
+          "energy": "Un capteur d'énergie totale (kWh) pour l'historique sur 14 jours.",
+          "appliances": "Prises connectées et relais du lave-linge, four, réfrigérateur… Ils apparaissent dans la vue Énergie.",
+          "currency": "Utilisé pour les coûts énergétiques, par exemple €, $ ou £."
+        }
+      },
+      "scenes": {
+        "title": "Scènes rapides",
+        "description": "Ce que chaque scène rapide allume (tout le reste est éteint). Vous pouvez aussi choisir une scène ou un script Home Assistant. Laissez une scène vide pour la masquer.",
+        "data": {
+          "morning": "Bonjour",
+          "cinema": "Cinéma",
+          "dinner": "Dîner",
+          "night_alarm": "Bonne nuit arme aussi l'alarme (mode nuit)",
+          "away_alarm": "Départ arme aussi l'alarme (mode absent)"
+        }
+      }
+    },
+    "error": {
+      "no_rooms": "Choisissez au moins une pièce ou ajoutez une pièce sans zone.",
+      "name_required": "Donnez un nom à la pièce."
+    },
+    "abort": {
+      "already_configured": "Aurora Glass est déjà configuré.",
+      "not_this_instance": "Cette annonce provient d'une autre instance Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aurora Glass",
+        "description": "Que souhaitez-vous modifier ?",
+        "menu_options": {
+          "general": "Nom, icône et langue",
+          "areas": "Pièces, lumières et capteurs",
+          "devices": "Alarme, météo, climat, énergie et caméras",
+          "scenes": "Scènes rapides",
+          "packs": "Packs (nouvelles fonctions à télécharger)",
+          "license": "Clés de licence (packs)"
+        }
+      },
+      "general": {
+        "title": "Votre tableau de bord",
+        "data": {
+          "name": "Nom du tableau de bord",
+          "icon": "Icône de la barre latérale",
+          "language": "Langue du tableau de bord"
+        }
+      },
+      "areas": {
+        "title": "Pièces",
+        "description": "Choisissez les zones à afficher comme pièces. Sur les écrans suivants, vous pourrez renommer chaque pièce et modifier ses lumières et capteurs.",
+        "data": {
+          "areas": "Pièces (Zones)",
+          "extra_rooms": "Pièces sans zone associée"
+        }
+      },
+      "room": {
+        "title": "Pièce {current} sur {total}",
+        "description": "Zone : {area}.",
+        "data": {
+          "name": "Nom de la pièce",
+          "lights": "Lumières",
+          "motion": "Capteurs de mouvement",
+          "openings": "Portes, fenêtres et serrures",
+          "temperature": "Capteur de température",
+          "covers": "Ouvrants : volets, stores, rideaux",
+          "image": "Image du bouton"
+        },
+        "data_description": {
+          "covers": "Ouvrez, arrêtez et fermez-les depuis la pièce ; touchez le nom pour régler la position. Les groupes de volets fonctionnent aussi."
+        }
+      },
+      "lights": {
+        "title": "Lumières sans pièce",
+        "description": "{count} lumières et relais ne sont dans aucune pièce Home Assistant. Assignez chacun à sa pièce ci-dessous : {guessed} sont déjà suggérés d'après leur nom. Ce que vous laissez vide n'apparaîtra pas sur le tableau de bord (vous pourrez l'ajouter plus tard dans Configurer).",
+        "data": {
+          "assign_areas": "Les placer aussi dans ces pièces dans Home Assistant"
+        },
+        "data_description": {
+          "assign_areas": "Pratique pour le reste de Home Assistant également. Uniquement pour les pièces issues d'une zone."
+        }
+      },
+      "devices": {
+        "title": "Votre maison",
+        "description": "Laissez un champ vide pour masquer cette partie du tableau de bord.",
+        "data": {
+          "alarm": "Centrale d'alarme",
+          "weather": "Météo",
+          "climate": "Climatiseurs ou thermostats",
+          "power": "Capteur de puissance globale (W)",
+          "energy": "Compteur d'énergie global (kWh)",
+          "appliances": "Appareils électroménagers (capteurs de puissance, W)",
+          "cameras": "Caméras",
+          "currency": "Symbole monétaire"
+        },
+        "data_description": {
+          "climate": "Vous pouvez en choisir plusieurs : le tableau de bord affiche une barre pour basculer de l'un à l'autre. Les appareils infrarouges (SwitchBot, Broadlink…) n'affichent que la dernière commande envoyée.",
+          "appliances": "Prises connectées et relais du lave-linge, four, réfrigérateur… Ils apparaissent dans la vue Énergie."
+        }
+      },
+      "scenes": {
+        "title": "Scènes rapides",
+        "description": "Ce que chaque scène rapide allume (tout le reste est éteint). Laissez une scène vide pour la masquer.",
+        "data": {
+          "morning": "Bonjour",
+          "cinema": "Cinéma",
+          "dinner": "Dîner",
+          "night_alarm": "Bonne nuit arme aussi l'alarme (mode nuit)",
+          "away_alarm": "Départ arme aussi l'alarme (mode absent)"
+        }
+      },
+      "packs": {
+        "title": "Packs",
+        "description": "{status}\n\nCochez un pack pour le télécharger et l'activer, décochez-le pour le retirer. Les packs sont facultatifs : Aurora Glass fonctionne de la même manière sans eux. Un pack ajoute des fonctionnalités à chaque tableau de bord Aurora (par exemple une vue supplémentaire dans le dock).\n\n[Découvrir les packs sur domotikpro.it]({packs_url})",
+        "data": {
+          "packs": "Packs"
+        }
+      },
+      "packs_done": {
+        "title": "Terminé",
+        "description": "{summary}\n\nRechargez la page du navigateur (F5, ou fermez et rouvrez l'application) pour voir les changements sur le tableau de bord."
+      },
+      "license": {
+        "title": "Clés de licence",
+        "description": "{status}\n\nVous avez acheté un pack ou vous vous êtes inscrit à la newsletter pour le cadeau ? Collez la clé reçue par e-mail : elle est activée sur ce Home Assistant et le pack apparaît ensuite dans Packs. Une clé fonctionne sur un nombre limité d'installations : la retirer ici la libère pour un autre Home Assistant.\n\n[Packs et tarifs sur domotikpro.it]({packs_url})",
+        "data": {
+          "key": "Clé de licence",
+          "remove": "Retirer ces clés de ce Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "no_rooms": "Choisissez au moins une pièce ou ajoutez une pièce sans zone.",
+      "name_required": "Donnez un nom à la pièce.",
+      "pack_failed": "{detail}"
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "auto": "Automatique (langue de Home Assistant)",
+        "it": "Italiano",
+        "en": "English",
+        "fr": "Français"
+      }
+    },
+    "image": {
+      "options": {
+        "salotto": "Salon",
+        "cucina": "Cuisine",
+        "camera": "Chambre",
+        "cameretta": "Chambre enfant",
+        "bagno_doccia": "Salle de bain avec douche",
+        "bagno_piccolo": "Petite salle de bain",
+        "ingresso": "Entrée",
+        "corridoio": "Couloir",
+        "balcone": "Balcon ou extérieur",
+        "lavanderia": "Buanderie",
+        "sgabuzzino": "Cellier, bureau ou garage"
+      }
+    }
+  }
+}
