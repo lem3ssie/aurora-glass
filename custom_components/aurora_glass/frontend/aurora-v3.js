@@ -2250,7 +2250,7 @@
     (function mergeCfg() {
       CFG.entities = CFG.entities || {};
       var e = CFG.entities;
-      if (T.lang === "en") ENT.energy.price = "input_number.energy_price";
+      if (T.lang === "en") ENT.energy.price = "input_number.energy_price"; else if (T.lang === "fr") ENT.energy.price = "input_number.prix_energie";
       /* con le stanze configurate niente nomi di esempio: si usa solo ciò che è scritto nella config */
       if (CUSTOM) {
         ENT.alarm = ENT.weather = ENT.power = ENT.climate = null;
@@ -4188,7 +4188,7 @@
     var CL_IT = { Auto: "Auto", Low: "Minima", LowMid: "Bassa", Mid: "Media", HighMid: "Alta", High: "Massima", Up: "Alto", UpMid: "Medio-alto", DownMid: "Medio-basso", Down: "Basso", Left: "Sinistra", LeftMid: "Centro-sx", RightMid: "Centro-dx", Right: "Destra", none: "Normale", quiet: "Silenzioso", powerful: "Potente", eco: "Eco", boost: "Boost", comfort: "Comfort", sleep: "Notte", away: "Assente" };
     /* in inglese i nomi delle modalità restano quelli dell'integrazione, solo resi leggibili (LowMid → Low-mid) */
     var CL_IT2 = { auto: "Auto", low: "Bassa", medium: "Media", middle: "Media", mid: "Media", high: "Alta", highest: "Massima", lowest: "Minima", quiet: "Silenzioso", silent: "Silenzioso", turbo: "Turbo", on: "Acceso", off: "Spento", vertical: "Verticale", horizontal: "Orizzontale", both: "Entrambe", swing: "Oscillante", home: "In casa", activity: "Attività" };
-    function it(k) { if (T.lang !== "en" && !CL_IT[k] && CL_IT2[String(k).toLowerCase()]) return CL_IT2[String(k).toLowerCase()]; if (T.lang === "en") { var s = String(k).replace(/([a-z])([A-Z])/g, "$1-$2").replace(/_/g, " ").toLowerCase(); return k === "none" ? "Normal" : s.charAt(0).toUpperCase() + s.slice(1); } return CL_IT[k] || k; }
+    var CL_FR = { auto: "Auto", low: "Faible", lowmid: "Moyenne-basse", medium: "Moyenne", middle: "Moyenne", mid: "Moyenne", highmid: "Moyenne-haute", high: "Élevée", highest: "Maximale", lowest: "Minimale", up: "Haut", upmid: "Mi-haut", downmid: "Mi-bas", down: "Bas", left: "Gauche", leftmid: "Centre-gauche", rightmid: "Centre-droite", right: "Droite", none: "Normal", quiet: "Silencieux", silent: "Silencieux", powerful: "Puissant", turbo: "Turbo", eco: "Éco", boost: "Boost", comfort: "Confort", sleep: "Nuit", away: "Absent", on: "Allumé", off: "Éteint", vertical: "Vertical", horizontal: "Horizontal", both: "Les deux", swing: "Oscillant", home: "Présent", activity: "Activité" }; function it(k) { var lo = String(k).toLowerCase(); if (T.lang === "fr") return CL_FR[lo] || k; if (T.lang === "it") return CL_IT[k] || CL_IT2[lo] || k; var s = String(k).replace(/([a-z])([A-Z])/g, "$1-$2").replace(/_/g, " ").toLowerCase(); return k === "none" ? "Normal" : s.charAt(0).toUpperCase() + s.slice(1); }
     var clima = { avail: true, name: T("Aria salone"), mode: "off", action: "off", cur: 23, tgt: 25, min: 16, max: 30, step: .5, modes: ["off", "heat_cool", "cool", "dry", "fan_only", "heat"],
       fan: "Auto", fans: ["Auto", "Low", "LowMid", "Mid", "HighMid", "High"], swing: "Up", swings: ["Auto", "Up", "UpMid", "Mid", "DownMid", "Down"], hswing: "Auto", hswings: ["Auto", "Left", "LeftMid", "Mid", "RightMid", "Right"], preset: "none", presets: ["none", "quiet", "powerful"] };
     var clTimer = 0;
@@ -4759,7 +4759,8 @@
       $("#en-days-t").textContent = eur ? T("Costo giornaliero") : T("Consumo giornaliero");
       if (!a.length) { box.innerHTML = '<div class="en-empty" style="position:static;height:120px;display:grid">' + T("Storico non disponibile") + '</div>'; if (sum) patchHTML(sum, ""); return; }
       var vals = a.map(function (x) { return eur ? x.v * EN.pEff : x.v; });
-      var mx = Math.max.apply(null, vals) || 1, today = new Date().toDateString(), wd = T.lang === "en" ? ["S", "M", "T", "W", "T", "F", "S"] : ["D", "L", "M", "M", "G", "V", "S"], tk = 0;
+      var mx = Math.max.apply(null, vals) || 1, today = new Date().toDateString(), wd = ({ fr: ["D", "L", "M", "M", "J", "V", "S"], en: ["S", "M", "T", "W", "T", "F", "S"], it: ["D", "L", "M", "M", "G", "V", "S"] })[T.lang] || ["D", "L", "M", "M", "J", "V", "S"]
+, tk = 0;
       a.forEach(function (x) { tk += x.v; });
       box.innerHTML = a.map(function (x, i) {
         return '<div class="day' + (x.d.toDateString() === today ? " today" : "") + '" title="' + x.d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }) + " · " + fmtKwh(x.v) + " kWh · " + fmtEur(x.v * EN.pEff) + '"><span class="d-v">' + (eur ? Number(vals[i]).toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : fmtKwh(vals[i])) + '</span><span class="bar2" style="height:' + Math.max(3, vals[i] / mx * 100) + '%"></span><span class="d-l">' + wd[x.d.getDay()] + x.d.getDate() + "</span></div>";
