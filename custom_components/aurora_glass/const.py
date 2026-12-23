@@ -18,7 +18,7 @@ CONF_SCENES = "scenes"
 
 DEFAULT_NAME = "Aurora"
 DEFAULT_ICON = "mdi:home-heart"
-LANGUAGES = ["auto", "it", "en"]
+LANGUAGES = ["auto", "it", "en", "fr"]
 
 # immagini dei pulsanti luce disponibili nella libreria della scheda
 LIGHT_IMAGES = [
