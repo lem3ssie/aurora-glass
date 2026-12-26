@@ -37,12 +37,14 @@
           "lights": "Lumières",
           "motion": "Capteurs de mouvement",
           "openings": "Portes, fenêtres et serrures",
+          "smoke": "Fumée, gaz et monoxyde",
           "temperature": "Capteur de température",
           "covers": "Ouvrants : volets, stores, rideaux",
           "image": "Image du bouton"
         },
         "data_description": {
           "lights": "Chaque lumière devient un bouton avec une image animée. Les interrupteurs fonctionnent aussi.",
+          "smoke": "Détecteurs de fumée, gaz et monoxyde : en cas d'alerte, le tableau de bord vous avertit sur chaque page.",
           "image": "L'illustration utilisée pour les boutons de lumière de cette pièce.",
           "covers": "Ouvrez, arrêtez et fermez-les depuis la pièce ; touchez le nom pour régler la position. Les groupes de volets fonctionnent aussi."
         }
@@ -138,11 +140,13 @@
           "lights": "Lumières",
           "motion": "Capteurs de mouvement",
           "openings": "Portes, fenêtres et serrures",
+          "smoke": "Fumée, gaz et monoxyde",
           "temperature": "Capteur de température",
           "covers": "Ouvrants : volets, stores, rideaux",
           "image": "Image du bouton"
         },
         "data_description": {
+          "smoke": "Détecteurs de fumée, gaz et monoxyde : en cas d'alerte, le tableau de bord vous avertit sur chaque page.",
           "covers": "Ouvrez, arrêtez et fermez-les depuis la pièce ; touchez le nom pour régler la position. Les groupes de volets fonctionnent aussi."
         }
       },
