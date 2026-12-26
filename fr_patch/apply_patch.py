@@ -34,7 +34,9 @@ js = js_path.read_text(encoding="utf-8")
 lingua_fr = PATCH / "lingua_fr.js"
 if lingua_fr.exists() and "/* FR_PATCH_LINGUA */" not in js:
     pattern = r'var DICT = \{ en: EN \};[\s\S]*?\}\)\(window\);\s*(?=/\* ---- pacchetti\.js ---- \*/)'
-    js, n = re.subn(pattern, "/* FR_PATCH_LINGUA */\n" + lingua_fr.read_text(encoding="utf-8") + "\n\n", js, count=1)
+    repl = "/* FR_PATCH_LINGUA */\n" + lingua_fr.read_text(encoding="utf-8") + "\n\n"
+js, n = re.subn(pattern, lambda _m: repl, js, count=1)
+
     if n == 0:
         raise RuntimeError("Bloc lingua.js introuvable dans aurora-v3.js")
 
