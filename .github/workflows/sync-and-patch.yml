@@ -1,9 +1,9 @@
 name: Sync Upstream & Apply FR Patch
 
 on:
-  workflow_dispatch: # Déclenchement manuel depuis l'onglet Actions
+  workflow_dispatch:
   schedule:
-    - cron: '0 4 * * 1' # Vérification automatique chaque lundi à 4h00
+    - cron: '0 4 * * 1'
 
 permissions:
   contents: write
@@ -23,25 +23,18 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/lucalux00/aurora-glass.git || true
           git fetch upstream
-          # Sauvegarde temporaire du dossier fr_patch et du workflow
-          cp -r fr_patch /tmp/fr_patch_backup
-          cp -r .github /tmp/github_backup
-          # Réalignement propre sur la dernière version officielle
-          git reset --hard upstream/main
-          # Restauration de vos dossiers personnalisés
-          rm -rf fr_patch .github
-          cp -r /tmp/fr_patch_backup fr_patch
-          cp -r /tmp/github_backup .github
+          rm -rf custom_components/aurora_glass
+          git checkout upstream/main -- custom_components/aurora_glass || git checkout upstream/master -- custom_components/aurora_glass
 
       - name: Apply FR & Compact Patches
         run: python3 fr_patch/apply_patch.py
 
       - name: Commit and Push if changed
         run: |
-          git add -A
+          git add custom_components/aurora_glass
           if ! git diff --cached --quiet; then
             git commit -m "chore: sync upstream & reapply FR/compact patches"
-            git push --force-with-lease origin main
+            git push
           else
             echo "Aucun changement à pousser."
           fi
